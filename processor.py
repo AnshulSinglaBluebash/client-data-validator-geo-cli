@@ -39,8 +39,13 @@ def process_csv(file):
         if not is_valid_postcode_locality_pair(row['Postal Address Locality'], row['Postal Address Postcode']):
             continue
 
-        res_full = f"{row['Residential Address Street']}, {row['Residential Address Locality']}, {row['Residential Address State']}, {row['Residential Address Postcode']}"
-        res_coords = get_coordinates(res_full)
+        res_full = f"{row['Residential Address Street']}, {row['Residential Address Locality']}, {row['Residential Address State']}, {row['Residential Address Postcode']}, Australia"
+        res_coords = get_coordinates(
+            res_full,
+            expected_locality=row["Residential Address Locality"],
+            expected_state=row["Residential Address State"],
+            expected_postcode=row["Residential Address Postcode"],
+        )
 
         if res_coords is None:
             continue
